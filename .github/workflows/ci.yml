@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   python:
-    uses: Penguins-dev/.github/.github/workflows/python-test.yml@main
+    uses: snaps-sys/.github/.github/workflows/python-test.yml@main
   schema:
-    uses: Penguins-dev/.github/.github/workflows/schema-check.yml@main
+    uses: snaps-sys/.github/.github/workflows/schema-check.yml@main
   pr:
     if: github.event_name == 'pull_request'
-    uses: Penguins-dev/.github/.github/workflows/pr-check.yml@main
+    uses: snaps-sys/.github/.github/workflows/pr-check.yml@main
