@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import workers_pb2 as workers__pb2
+from . import inference_pb2 as inference__pb2
 
 GRPC_GENERATED_VERSION = '1.86.1'
 GRPC_VERSION = grpc.__version__
@@ -18,14 +18,14 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + ' but the generated code in workers_pb2_grpc.py depends on'
+        + ' but the generated code in inference_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
     )
 
 
-class workersStub:
+class InferenceStub:
     """Missing associated documentation comment in .proto file."""
 
     def __init__(self, channel):
@@ -34,43 +34,43 @@ class workersStub:
         Args:
             channel: A grpc.Channel.
         """
-        self.work = channel.unary_unary(
-                '/inference.v1.workers/work',
-                request_serializer=workers__pb2.InferRequest.SerializeToString,
-                response_deserializer=workers__pb2.InferResponse.FromString,
+        self.Infer = channel.unary_unary(
+                '/inference.v1.Inference/Infer',
+                request_serializer=inference__pb2.InferRequest.SerializeToString,
+                response_deserializer=inference__pb2.InferResponse.FromString,
                 _registered_method=True)
 
 
-class workersServicer:
+class InferenceServicer:
     """Missing associated documentation comment in .proto file."""
 
-    def work(self, request, context):
+    def Infer(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
 
-def add_workersServicer_to_server(servicer, server):
+def add_InferenceServicer_to_server(servicer, server):
     rpc_method_handlers = {
-            'work': grpc.unary_unary_rpc_method_handler(
-                    servicer.work,
-                    request_deserializer=workers__pb2.InferRequest.FromString,
-                    response_serializer=workers__pb2.InferResponse.SerializeToString,
+            'Infer': grpc.unary_unary_rpc_method_handler(
+                    servicer.Infer,
+                    request_deserializer=inference__pb2.InferRequest.FromString,
+                    response_serializer=inference__pb2.InferResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
-            'inference.v1.workers', rpc_method_handlers)
+            'inference.v1.Inference', rpc_method_handlers)
     server.add_generic_rpc_handlers((generic_handler,))
-    server.add_registered_method_handlers('inference.v1.workers', rpc_method_handlers)
+    server.add_registered_method_handlers('inference.v1.Inference', rpc_method_handlers)
 
 
  # This class is part of an EXPERIMENTAL API.
-class workers:
+class Inference:
     """Missing associated documentation comment in .proto file."""
 
     @staticmethod
-    def work(request,
+    def Infer(request,
             target,
             options=(),
             channel_credentials=None,
@@ -83,9 +83,9 @@ class workers:
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/inference.v1.workers/work',
-            workers__pb2.InferRequest.SerializeToString,
-            workers__pb2.InferResponse.FromString,
+            '/inference.v1.Inference/Infer',
+            inference__pb2.InferRequest.SerializeToString,
+            inference__pb2.InferResponse.FromString,
             options,
             channel_credentials,
             insecure,
