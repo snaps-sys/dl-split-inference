@@ -1,13 +1,37 @@
 [project]
-name = "file"
-version = "0.1.0"
-description = "Add your description here"
+name = "dl-split-inference"
+version = "0.2.0"
+description = "MobileNetV3-Large split inference gRPC worker compatible with consensus-prod"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "grpcio>=1.86.1",
+    "grpcio-health-checking>=1.86.1",
     "grpcio-tools>=1.86.1",
     "numpy>=2.5.5",
     "torch>=2.16.0",
     "torchvision>=0.29.2",
 ]
+
+[project.scripts]
+dl-worker = "dl_split_inference.cli:main"
+dl-smoke = "dl_split_inference.cli:smoke_main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.9",
+]
+
+[tool.ruff]
+exclude = ["src/dl_split_inference/proto"]
+
+[tool.ty.src]
+exclude = ["src/dl_split_inference/proto/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
