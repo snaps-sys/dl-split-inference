@@ -1,0 +1,35 @@
+syntax = "proto3";
+package inference.v1;
+
+service Inference {
+  rpc Infer(InferRequest) returns (InferResponse);
+}
+
+enum DType {
+  DTYPE_UNSPECIFIED = 0;
+  DTYPE_FLOAT32 = 1;
+}
+
+enum Part {
+  PART_UNSPECIFIED = 0;
+  PART_FIRST = 1;
+  PART_SECOND = 2;
+}
+
+message InferRequest {
+  uint64 request_id = 1;
+  uint32 cut = 2;
+  repeated int64 shape = 3;
+  DType dtype = 4;
+  bytes payload = 5;
+  Part part = 6;
+}
+
+message InferResponse {
+  uint64 request_id = 1;
+  repeated int64 shape = 2;
+  DType dtype = 3;
+  bytes payload = 4;
+  bool label = 5;       // full-model (cut = 0) and PART_SECOND responses, binary classifier output
+  uint32 confidence = 6; // full-model (cut = 0) and PART_SECOND responses, 1..=100
+}
