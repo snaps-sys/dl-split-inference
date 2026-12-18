@@ -1,7 +1,7 @@
 [project]
 name = "dl-split-inference"
 version = "0.2.0"
-description = "MobileNetV3-Large split inference gRPC worker compatible with consensus-prod"
+description = "MobileNetV3-Large split inference gRPC worker compatible with consensus support"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
